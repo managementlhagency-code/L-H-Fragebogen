@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L&H Agency – Webseiten-Fragebogen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1A2744;
+      --navy2:  #243357;
+      --gold:   #B08D57;
+      --text:   #1A1A1A;
+      --muted:  #6B7280;
+      --border: #E5E7EB;
+      --bg:     #F8F8F6;
+      --white:  #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ──────────────────────────────── */
+    .header {
+      background: var(--navy);
+      padding: 36px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #fff;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .header-right {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      font-weight: 300;
+      text-align: right;
+    }
+
+    .gold-bar { height: 3px; background: var(--gold); }
+
+    /* ── WRAPPER ─────────────────────────────── */
+    .wrapper {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 52px 40px 80px;
+    }
+
+    /* ── INTRO ───────────────────────────────── */
+    .intro-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 7px 14px;
+      background: rgba(176,141,87,0.10);
+      border: 1px solid rgba(176,141,87,0.28);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    /* ── FORM ────────────────────────────────── */
+    form { margin-top: 48px; }
+
+    /* ── SECTION ─────────────────────────────── */
+    .section { margin-bottom: 44px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-head::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ── FIELD ───────────────────────────────── */
+    .field { margin-bottom: 22px; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    label.lbl .hint {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    label.lbl .req { color: var(--gold); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: #BDBDBD; }
+
+    input:focus, textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(26,39,68,.07);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+      line-height: 1.6;
+    }
+
+    /* ── RADIO / CHECKBOX ────────────────────── */
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .choice-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .choice-item input[type="radio"],
+    .choice-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .choice-item span {
+      font-size: 13px;
+      color: var(--text);
+      user-select: none;
+    }
+
+    /* ── SUBMIT ──────────────────────────────── */
+    .submit-area {
+      margin-top: 52px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .submit-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.65;
+    }
+
+    .btn-submit {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 15px 52px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, transform .1s, box-shadow .15s;
+    }
+
+    .btn-submit:hover {
+      background: var(--navy2);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(26,39,68,.20);
+    }
+
+    .btn-submit:active { transform: translateY(0); box-shadow: none; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 24px 40px;
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 600px) {
+      .header          { padding: 28px 24px; flex-direction: column; align-items: flex-start; gap: 6px; }
+      .header-right    { display: none; }
+      .wrapper         { padding: 36px 20px 60px; }
+      .intro-title     { font-size: 22px; }
+      .field-row       { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="logo-name">L&amp;H AGENCY</div>
+    <div class="logo-sub">Digitale Auftritte, die überzeugen</div>
+  </div>
+  <div class="header-right">Webseiten &nbsp;·&nbsp; Design &nbsp;·&nbsp; Betreuung</div>
+</div>
+<div class="gold-bar"></div>
+
+<div class="wrapper">
+
+  <!-- INTRO -->
+  <h1 class="intro-title">Ihr persönlicher Webseiten-Fragebogen</h1>
+  <p class="intro-text">
+    Damit wir Ihre Webseite optimal auf Ihr Unternehmen abstimmen können, bitten wir Sie, die folgenden Fragen kurz zu beantworten. Ihre Angaben bilden die Grundlage für Texte, Struktur und Design. Je mehr Sie uns mitteilen, desto besser wird das Ergebnis.
+  </p>
+  <span class="intro-badge">⏱ Zeitaufwand: ca. 5 Minuten</span>
+
+  <!-- FORM -->
+  <!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║  E-MAIL EINRICHTEN (einmalig, 2 Minuten):               ║
+    ║  E-Mail: luedke@lh-digitalagentur.de (bereits gesetzt)  ║
+    ║  2. Formular einmal absenden → FormSubmit schickt        ║
+    ║     eine Bestätigungs-E-Mail → einmal bestätigen        ║
+    ║  3. Ab sofort landen alle Antworten direkt bei euch.    ║
+    ╚══════════════════════════════════════════════════════════╝
+  -->
+  <form action="https://formsubmit.co/luedke@lh-digitalagentur.de" method="POST">
+
+    <!-- FormSubmit Konfiguration (unsichtbar) -->
+    <input type="hidden" name="_subject" value="Neuer Webseiten-Fragebogen – L&H Agency">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <!-- Optionale Danke-Seite nach dem Absenden: -->
+    <!-- <input type="hidden" name="_next" value="https://eure-webseite.de/danke"> -->
+
+    <!-- ── 1. ALLGEMEINE ANGABEN ─────────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Allgemeine Angaben</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">Unternehmensname <span class="req">*</span></label>
+          <input type="text" name="Unternehmensname" required placeholder="z. B. Müller GmbH">
+        </div>
+        <div class="field">
+          <label class="lbl">Branche / Tätigkeitsbereich <span class="req">*</span></label>
+          <input type="text" name="Branche" required placeholder="z. B. Handwerk, Gastronomie">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">Ansprechpartner (Name) <span class="req">*</span></label>
+          <input type="text" name="Ansprechpartner" required>
+        </div>
+        <div class="field">
+          <label class="lbl">Unternehmen besteht seit</label>
+          <input type="text" name="Gruendungsjahr" placeholder="z. B. 2010">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">E-Mail-Adresse <span class="req">*</span></label>
+          <input type="email" name="Email" required>
+        </div>
+        <div class="field">
+          <label class="lbl">Telefonnummer</label>
+          <input type="tel" name="Telefon">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">Adresse</label>
+          <input type="text" name="Adresse" placeholder="Straße, PLZ, Ort">
+        </div>
+        <div class="field">
+          <label class="lbl">Aktuelle Webseite (falls vorhanden)</label>
+          <input type="url" name="Aktuelle_Webseite" placeholder="https://...">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. ÜBER IHR UNTERNEHMEN ───────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Über Ihr Unternehmen</span>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Was genau macht Ihr Unternehmen? <span class="req">*</span>
+          <span class="hint">Kurze Beschreibung Ihrer Tätigkeit und Ihres Angebots</span>
+        </label>
+        <textarea name="Unternehmensbeschreibung" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Was zeichnet Sie im Vergleich zur Konkurrenz aus? <span class="req">*</span>
+          <span class="hint">Ihr Alleinstellungsmerkmal – warum sollten Kunden sich für Sie entscheiden?</span>
+        </label>
+        <textarea name="Alleinstellungsmerkmal" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Wer ist Ihre Zielgruppe?
+          <span class="hint">z. B. Privatkunden, Familien, Firmenkunden – Altersgruppe, Region</span>
+        </label>
+        <textarea name="Zielgruppe" style="min-height:70px"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Wie kam es zur Gründung Ihres Unternehmens?
+          <span class="hint">Optional – eine kurze Geschichte schafft Vertrauen bei neuen Kunden</span>
+        </label>
+        <textarea name="Gruendungsgeschichte" style="min-height:70px"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Welche Werte sind Ihnen in Ihrer Arbeit besonders wichtig?
+          <span class="hint">z. B. Qualität, Zuverlässigkeit, Schnelligkeit, Nachhaltigkeit</span>
+        </label>
+        <input type="text" name="Werte" placeholder="Ihre Kernwerte">
+      </div>
+    </div>
+
+    <!-- ── 3. LEISTUNGEN & ANGEBOT ───────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Leistungen &amp; Angebot</span>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Welche Leistungen oder Produkte bieten Sie an? <span class="req">*</span>
+          <span class="hint">Gerne stichpunktartig – alles, was auf die Webseite soll</span>
+        </label>
+        <textarea name="Leistungen" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Sollen Preise auf der Webseite sichtbar sein?</label>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="radio" name="Preise_sichtbar" value="Ja">
+            <span>Ja</span>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="Preise_sichtbar" value="Nein">
+            <span>Nein</span>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="Preise_sichtbar" value="Teilweise">
+            <span>Teilweise</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Öffnungszeiten / Erreichbarkeit
+          <span class="hint">z. B. Mo–Fr 8–18 Uhr, nach Vereinbarung</span>
+        </label>
+        <input type="text" name="Oeffnungszeiten">
+      </div>
+    </div>
+
+    <!-- ── 4. VERTRAUEN & ERFAHRUNG ──────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Vertrauen &amp; Erfahrung</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">Branchenerfahrung</label>
+          <input type="text" name="Erfahrung" placeholder="z. B. 15 Jahre">
+        </div>
+        <div class="field" style="visibility:hidden"></div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Kundenbewertungen, Referenzen oder Projekte, die wir zeigen dürfen?
+        </label>
+        <textarea name="Referenzen" style="min-height:70px" placeholder="z. B. Google-Bewertungen, Namen von Projekten, Stammkunden-Branchen"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Auszeichnungen, Zertifikate oder Mitgliedschaften?
+        </label>
+        <input type="text" name="Auszeichnungen" placeholder="z. B. Meisterbetrieb, IHK-Mitglied, TÜV-zertifiziert">
+      </div>
+    </div>
+
+    <!-- ── 5. KONTAKT & SOCIAL MEDIA ─────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Kontakt &amp; Social Media</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">Telefonnummer für die Webseite</label>
+          <input type="tel" name="Webseite_Telefon">
+        </div>
+        <div class="field">
+          <label class="lbl">E-Mail-Adresse für die Webseite</label>
+          <input type="email" name="Webseite_Email">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">Instagram</label>
+          <input type="text" name="Instagram" placeholder="@name oder Link">
+        </div>
+        <div class="field">
+          <label class="lbl">Facebook</label>
+          <input type="url" name="Facebook" placeholder="https://...">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Weitere Profile oder Links</label>
+        <input type="text" name="Weitere_Profile" placeholder="z. B. TikTok, LinkedIn, Google Business">
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Über welchen Weg sollen Kunden Sie bevorzugt kontaktieren?
+          <span class="hint">z. B. Telefon, E-Mail, Kontaktformular, WhatsApp</span>
+        </label>
+        <input type="text" name="Bevorzugter_Kontakt">
+      </div>
+    </div>
+
+    <!-- ── 6. BILDMATERIAL & DESIGN ──────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Bildmaterial &amp; Design</span>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Haben Sie ein Logo?</label>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="radio" name="Logo" value="Ja, liegt vor – wird separat zugesendet">
+            <span>Ja, liegt vor (separat zusenden)</span>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="Logo" value="Nein">
+            <span>Nein</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Haben Sie professionelle Fotos?
+          <span class="hint">z. B. Team, Räumlichkeiten, Produkte, Fahrzeuge</span>
+        </label>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="radio" name="Fotos" value="Ja">
+            <span>Ja</span>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="Fotos" value="Nein">
+            <span>Nein</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Wunschfarben oder bestehendes Corporate Design?</label>
+        <input type="text" name="Farben" placeholder="z. B. Blau & Weiß – oder: kein Corporate Design vorhanden">
+      </div>
+
+      <div class="field">
+        <label class="lbl">Welchen Stil stellen Sie sich vor?</label>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="checkbox" name="Stil_Modern" value="Modern &amp; minimalistisch">
+            <span>Modern &amp; minimalistisch</span>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="Stil_Klassisch" value="Klassisch &amp; seriös">
+            <span>Klassisch &amp; seriös</span>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="Stil_Kreativ" value="Verspielt &amp; kreativ">
+            <span>Verspielt &amp; kreativ</span>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="Stil_Premium" value="Hochwertig &amp; exklusiv">
+            <span>Hochwertig &amp; exklusiv</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Gibt es Webseiten, die Ihnen gut gefallen?
+          <span class="hint">Gerne als Link – hilft uns als Inspiration, auch von anderen Branchen</span>
+        </label>
+        <textarea name="Inspiration" style="min-height:70px" placeholder="https://..."></textarea>
+      </div>
+    </div>
+
+    <!-- ── 7. FUNKTIONEN ──────────────────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Gewünschte Funktionen</span>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Wünschen Sie eine Online-Terminbuchung?</label>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="radio" name="Terminbuchung" value="Ja">
+            <span>Ja</span>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="Terminbuchung" value="Nein">
+            <span>Nein</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Weitere Funktionen, die Sie sich wünschen?
+          <span class="hint">z. B. Bildergalerie, Speisekarte, Kontaktformular, mehrsprachig, Shop</span>
+        </label>
+        <textarea name="Weitere_Funktionen" style="min-height:70px"></textarea>
+      </div>
+    </div>
+
+    <!-- ── 8. SONSTIGES ───────────────────────── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label">Sonstiges</span>
+      </div>
+
+      <div class="field">
+        <label class="lbl">
+          Gibt es weitere Informationen, Wünsche oder Anmerkungen?
+          <span class="hint">Alles, was uns noch helfen könnte – kein Aufwand zu klein</span>
+        </label>
+        <textarea name="Sonstiges"></textarea>
+      </div>
+    </div>
+
+    <!-- ── ABSENDEN ───────────────────────────── -->
+    <div class="submit-area">
+      <p class="submit-note">
+        Mit einem Klick auf "Absenden" erhalten wir Ihre Angaben direkt — keine E-Mail nötig.<br>
+        Wir melden uns innerhalb von 24 Stunden bei Ihnen.
+      </p>
+      <button type="submit" class="btn-submit">Fragebogen absenden &rarr;</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  L&amp;H Agency &nbsp;·&nbsp; Eberbach am Neckar &nbsp;·&nbsp; 0151 2220 4652 &nbsp;·&nbsp; luedke@lh-digitalagentur.de
+</div>
+
+</body>
+</html>
